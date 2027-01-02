@@ -22,6 +22,26 @@ const register: RequestHandler = async (
   }
 };
 
+const login: RequestHandler = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const result = await authService.loginUserFromDB(req.body);
+
+    sendResponse(res, {
+      success: true,
+      statusCode: 200,
+      message: "Login successful",
+      data: result,
+    });
+  } catch (error: unknown) {
+    next(error);
+  }
+};
+
 export const authController = {
   register,
+  login,
 };
